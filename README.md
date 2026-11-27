@@ -1,2 +1,2 @@
 # Chaotictactoe
-tictactoe but chaotic :|
+Thank you for reading me
