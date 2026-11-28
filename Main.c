@@ -1,4 +1,3 @@
-
 #include<stdio.h>
 
 void display(int mat[3][3]){
@@ -50,14 +49,14 @@ void display(int mat[3][3]){
                     printf("        ");
                 }   
             }
-            else if(i==4||i==9||i==14){
+            else if(i==4||i==9){
                 printf("--------");
             }
 
             if(j<2){
-                if(i==4||i==9||i==14)
+                if(i==4||i==9)
                     printf("+");
-                else
+                else if(i!=14)
                     printf("|");
             }
         }
@@ -65,11 +64,34 @@ void display(int mat[3][3]){
     }
 }
 
-int main(){
-    int mat[3][3]={2,1,0,
-                   1,2,0,
-                   0,2,1};
 
-    display(mat);
+int main(){
+    int mat[3][3] = {0};
+    int turn=1;
+
+
+    while(1){
+        int choice;
+
+        printf("Player %d's turn: ", turn);
+        scanf("%d", &choice);
+
+        // Placeholder: enter 00 to stop the game
+        if(choice==0){
+            break;
+        }
+        if(choice/10-1 > 2 || choice/10-1<0 || choice%10-1>2 || choice/10-1<0){
+            printf("Invalid entry\n\n");
+        }
+        else if(mat[choice/10-1][choice%10-1]!=0){
+            printf("Space already occupied\n\n");
+        }
+        else{
+            mat[choice/10-1][choice%10-1] = turn;
+            turn = (turn == 2) ? 1 : 2;
+            display(mat);
+        }
+    }
+
     return 0;
 }
