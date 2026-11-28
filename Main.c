@@ -85,7 +85,7 @@ int main(){
         if(choice==0){
             break;
         }
-        if(choice/10-1 > 2 || choice/10-1<0 || choice%10-1>2 || choice/10-1<0){
+        if(choice/10-1 > 2 || choice/10-1<0 || choice%10-1>2 || choice%10-1<0){
             printf("Invalid entry\n\n");
         }
         else if(mat[choice/10-1][choice%10-1]!=0){
