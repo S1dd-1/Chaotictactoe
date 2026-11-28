@@ -74,7 +74,12 @@ int main(){
         int choice;
 
         printf("Player %d's turn: ", turn);
-        scanf("%d", &choice);
+        if(scanf("%d", &choice) != 1){
+            printf("Invalid entry\n\n");
+
+            while(getchar() != '\n');
+            continue;
+        }
 
         // Placeholder: enter 00 to stop the game
         if(choice==0){
