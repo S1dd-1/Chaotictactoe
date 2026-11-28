@@ -1,5 +1,7 @@
 #include<stdio.h>
 
+// Function to display the game in board
+
 void display(int mat[3][3]){
     int i, j;
 
@@ -64,6 +66,7 @@ void display(int mat[3][3]){
     }
 }
 
+//? Main Function program to run the game
 
 int main(){
     int mat[3][3] = {0};
