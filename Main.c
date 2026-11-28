@@ -1,6 +1,6 @@
 #include<stdio.h>
 
-// Function to display the game in board
+// * *Function to display the game in board
 
 void display(int mat[3][3]){
     int i, j;
