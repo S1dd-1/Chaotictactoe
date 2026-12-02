@@ -1,2 +1,2 @@
 # Chaotictactoe
-Thank you for reading me
+Chaotictactoe is a C-based implementation of the classic 3x3 strategy game with a twist. Namely, random events can occur any time, which disrupts the board. Utilizing standard libraries (stdio.h, and time.h), the program integrates a pseudo-random event engine into the core game. Between turns, players encounter unpredictable board modifiers, such as ‘Multiply’, ‘Swap’, ‘Vanish’ and more, which shifts strategy to managing one’s luck. The application renders the game state in the console using ASCII art and relies on user-defined functions to handle board rendering, win-condition validation, and random event execution.
