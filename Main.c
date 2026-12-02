@@ -120,7 +120,7 @@ int my_rand(void)
     return (int)((seed / 65536u) & 32767u);
 }
 
-//Swaps a single mark: Player 1 <-> Player 2. Empty squares untouched. 
+//Swaps a single mark: Player 1 <-> Player 2. 
 void flip(int *cell)
 {
     if(*cell != 0)
