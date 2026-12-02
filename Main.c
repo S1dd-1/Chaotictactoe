@@ -1,17 +1,16 @@
+// Chaotictactoe
 #include <stdio.h>
 
-//CHAOTIC TIC-TAC-TOE 
-
-
 unsigned int seed = 12345;
-FILE *history = NULL;   // move/event log file 
+FILE *history = NULL; 
 
-int  my_rand(void);
+int my_rand(void);
 void flip(int *cell);
-int  count_marks(int mat[3][3]);
-int  count_owner(int mat[3][3], int player);
+int count_marks(int mat[3][3]);
+int count_owner(int mat[3][3], int player);
 void random_event(int mat[3][3], int player);
 void log_board(int mat[3][3]);
+int checkWin(int mat[3][3]);
 
 // Function to display the board 
 void display(int mat[3][3]){
@@ -78,9 +77,7 @@ void display(int mat[3][3]){
     }
 }
 
-/* Win check.
-   Returns 0 = nobody, 1 = Player 1, 2 = Player 2, 3 = BOTH have a line.
- */
+// Win state checker: 0: Nobody won, 1: Player 1 won, 2: Player 2 won, 3: Both players won
 int checkWin(int mat[3][3])
 {
     int i;
@@ -88,15 +85,15 @@ int checkWin(int mat[3][3])
 
     for(i=0; i<3; i++)
     {
-        /* rows */
+        // row checker
         if(mat[i][0] != 0 && mat[i][0] == mat[i][1] && mat[i][1] == mat[i][2])
             found[mat[i][0]] = 1;
-        /* columns */
+        // column checker
         if(mat[0][i] != 0 && mat[0][i] == mat[1][i] && mat[1][i] == mat[2][i])
             found[mat[0][i]] = 1;
     }
 
-    /* diagonals */
+    // diagonal checker
     if(mat[1][1] != 0)
     {
         if(mat[0][0] == mat[1][1] && mat[1][1] == mat[2][2])
@@ -111,23 +108,14 @@ int checkWin(int mat[3][3])
     return 0;
 }
 
-//RANDOM-EVENT FUNCTIONS
-
-
+// Pseudo-random number generator
 int my_rand(void)
 {
     seed = seed * 1103515245u + 12345u;
     return (int)((seed / 65536u) & 32767u);
 }
 
-//Swaps a single mark: Player 1 <-> Player 2. 
-void flip(int *cell)
-{
-    if(*cell != 0)
-        *cell = 3 - *cell;
-}
-
-// Counts occupied squares. 
+// Counts occupied squares
 int count_marks(int mat[3][3])
 {
     int r, c, total = 0;
@@ -139,7 +127,7 @@ int count_marks(int mat[3][3])
     return total;
 }
 
-// Counts squares owned by one player. 
+// Counts squares owned by one player
 int count_owner(int mat[3][3], int player)
 {
     int r, c, total = 0;
@@ -151,8 +139,7 @@ int count_owner(int mat[3][3], int player)
     return total;
 }
 
-/* Board history file.
-   O = Player 1, X = Player 2, . = empty */
+// Board history file: 'O': Player 1, 'X': Player 2, ' ': blank 
 void log_board(int mat[3][3])
 {
     int r, c;
@@ -166,18 +153,22 @@ void log_board(int mat[3][3])
     }
 }
 
-/* Random event (picks one of four events and applies it on the board)
-     1. MULTIPLY     - an extra mark for the current player appears
-     2. SWAP         - every mark on the board flips owner
-     3. VANISH & NEW - one of the OPPONENT's marks is taken over
-     4. CALM         - nothing happens */
+// Swap handler
+void flip(int *cell)
+{
+    if(*cell != 0)
+        *cell = 3 - *cell;
+}
+
+// Random event handler
 void random_event(int mat[3][3], int player)
 {
     int event = my_rand() % 4 + 1;
     int r, c;
 
     switch(event){
-        case 1:
+        // Multiply: An extra space is conquered by the player
+        case 1: 
             printf("\n*** EVENT 1: MULTIPLY ***\n");
             if(count_marks(mat) < 9){
                 do{
@@ -197,6 +188,7 @@ void random_event(int mat[3][3], int player)
             }
             break;
 
+        // Swap: Every space on the board flips symbols
         case 2:
             printf("\n*** EVENT 2: SWAP ***\n");
             for(r = 0; r < 3; r++)
@@ -206,8 +198,9 @@ void random_event(int mat[3][3], int player)
             fprintf(history, "   EVENT SWAP: every mark changed owner\n");
             break;
 
+        // Vanish: One of the opposing player's space is taken over
         case 3:
-            printf("\n*** EVENT 3: VANISH & NEW ***\n");
+            printf("\n*** EVENT 3: VANISH***\n");
             {
                 int opponent = 3 - player;
                 int n = count_owner(mat, opponent);
@@ -223,7 +216,7 @@ void random_event(int mat[3][3], int player)
                                     mat[r][c] = player;
                                     printf("Player %d took over row %d, column %d!\n",
                                            player, r + 1, c + 1);
-                                    fprintf(history, "   EVENT VANISH & NEW: Player %d took over row %d, col %d\n",
+                                    fprintf(history, "   EVENT VANISH: Player %d took over row %d, col %d\n",
                                             player, r + 1, c + 1);
                                     done = 1;
                                 }
@@ -234,11 +227,12 @@ void random_event(int mat[3][3], int player)
                 }
                 else{
                     printf("The opponent has no marks - nothing to take over.\n");
-                    fprintf(history, "   EVENT VANISH & NEW: opponent has no marks, nothing changed\n");
+                    fprintf(history, "   EVENT VANISH: opponent has no marks, nothing changed\n");
                 }
             }
             break;
-
+        
+        // Calm: Nothing happens
         default:
             printf("\n*** EVENT 4: CALM ***\n");
             printf("Nothing happens this time...\n");
@@ -247,7 +241,7 @@ void random_event(int mat[3][3], int player)
     }
 }
 
-//GAME LOOP 
+// Game loop handler
 int main(){
     int mat[3][3] = {{0}};
     int turn = 1;
@@ -315,11 +309,9 @@ int main(){
             mat[row][col] = turn;
             moves++;
 
-            
             fprintf(history, "Move %d: Player %d -> row %d, col %d\n",
                     moves, turn, row + 1, col + 1);
 
-            
             random_event(mat, turn);
 
             log_board(mat);
@@ -339,7 +331,6 @@ int main(){
                 break;
             }
 
-            
             if(count_marks(mat) == 9)
             {
                 printf("It's a draw!\n");
